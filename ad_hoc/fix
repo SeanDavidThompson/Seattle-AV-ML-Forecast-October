@@ -1,3 +1,34 @@
-x <- data.table::as.data.table(readRDS("data/cache/av_history_cln.rds"))
-names(x)
-x[norm_pin(get(id_col)) %in% c("9221400445","8061000025","7987400150") & get(yr_col) >= 2023]
+> x <- data.table::as.data.table(readRDS("data/cache/av_history_cln.rds"))
+> names(x)
+ [1] "major"          "minor"          "tax_yr"         "omit_yr"        "appr_land_val"  "appr_imps_val" 
+ [7] "appr_imp_incr"  "land_val"       "imps_val"       "tax_val_reason" "tax_status"     "levy_code"     
+[13] "change_date"    "change_doc_id"  "reason"         "split_code"     "parcel_id"     
+> x[norm_pin(get(id_col)) %in% c("9221400445","8061000025","7987400150") & get(yr_col) >= 2023]
+     major  minor tax_yr omit_yr appr_land_val appr_imps_val appr_imp_incr land_val imps_val tax_val_reason
+    <char> <char>  <num>   <num>         <num>         <num>         <num>    <num>    <num>         <char>
+ 1: 798740   0150   2023       0        801800          1000             0   801800     1000           <NA>
+ 2: 798740   0150   2024       0        841800          1000             0   841800     1000           <NA>
+ 3: 798740   0150   2025       0        841800        182003             0   841800   182003           <NA>
+ 4: 798740   0150   2026       0        881900        636600      18793300   881900   636600           <NA>
+ 5: 806100   0025   2023       0       2000000       4342548       4342548  2000000  4342548           <NA>
+ 6: 806100   0025   2024       0       2000000        934860             0  2000000   934860           <NA>
+ 7: 806100   0025   2025       0       2000000       4420000             0  2000000  4420000           <NA>
+ 8: 806100   0025   2026       0       2100000       4782800             0  2100000  4782800           <NA>
+ 9: 922140   0445   2023       0       6146800        736500        736500  6146800   736500           <NA>
+10: 922140   0445   2024       0       6007100             0             0  6007100        0           <NA>
+11: 922140   0445   2025       0       6146800             0             0  6146800        0           <NA>
+12: 922140   0445   2026       0       6146800             0             0  6146800        0           <NA>
+    tax_status levy_code change_date change_doc_id      reason split_code   parcel_id
+        <char>    <char>      <POSc>        <char>      <char>      <num>      <char>
+ 1:          T      0010  2022-05-11          <NA>     REVALUE          0 798740-0150
+ 2:          T      0010  2023-06-14          <NA>     REVALUE          0 798740-0150
+ 3:          T      0010  2025-02-25       E000327 SEGREGATION          0 798740-0150
+ 4:          T      0010  2025-11-04          <NA>     REVALUE          0 798740-0150
+ 5:          T      0010  2022-10-24          <NA> MAINTENANCE          0 806100-0025
+ 6:          T      0010  2024-02-21       B000070 SEGREGATION          0 806100-0025
+ 7:          T      0010  2024-12-03          <NA>     REVALUE          0 806100-0025
+ 8:          T      0010  2025-09-10          <NA>     REVALUE          0 806100-0025
+ 9:          T      0010  2022-08-23          <NA>     REVALUE          0 922140-0445
+10:          T      0013  2024-02-01       A002671 SEGREGATION          0 922140-0445
+11:          T      0013  2024-12-03          <NA>     REVALUE          0 922140-0445
+12:          T      0013  2025-09-10          <NA>     REVALUE          0 922140-0445
