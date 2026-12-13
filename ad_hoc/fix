@@ -1,2 +1,3 @@
-names(av_history_cln)
-as.data.table(av_history_cln)[get(id_col) %in% c("9221400445","8061000025","7987400150") & get(yr_col) >= 2023]
+x <- data.table::as.data.table(readRDS("data/cache/av_history_cln.rds"))
+names(x)
+x[norm_pin(get(id_col)) %in% c("9221400445","8061000025","7987400150") & get(yr_col) >= 2023]
